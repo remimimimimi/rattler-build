@@ -37,6 +37,34 @@ build:
         - copy %RECIPE_DIR%\my_script_with_recipe.bat %PREFIX%\bin\super-cool-script.bat
 ```
 
+## Pipelines (prototype)
+
+We are prototyping a new pipeline mode to keep `build.script` small and reuse
+common logic across multiple recipes. A script becomes an ordered list of
+pipelines, and each step may either run inline code or call a named action
+from `$RECIPE_DIR/../actions`. See [the dedicated actions doc](pipelines.md)
+for the proposed schema, input/output validation, and invocation examples.
+
+### Actions
+
+When the `build.script` object contains a `pipelines` array the legacy
+`content/file` entries are ignored and the interpreter executes each step in
+order. A step is either `run: <string>` (inline snippet executed with the
+parent interpreter) or `action: { use: <name>, env: {...} }`.
+
+```yaml
+build:
+  script:
+    interpreter: bash
+    actions:
+      - run: echo "Preparing sources…"
+      - action:
+          use: cmake/configure
+          env:
+            BUILD_TYPE: Debug
+      - run: ninja install
+```
+
 ## Environment variables
 
 There are many environment variables that are automatically set during the build

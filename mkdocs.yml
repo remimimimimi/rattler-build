@@ -119,6 +119,7 @@ nav:
       - Compilers and cross compilation: compilers.md
 
       - Experimental features: experimental_features.md
+      - Pipelines: pipelines.md
       - Multiple output cache: multiple_output_cache.md
       - Sandbox: sandbox.md
       - Generating recipes: recipe_generation.md
